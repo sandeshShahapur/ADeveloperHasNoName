@@ -1,3 +1,7 @@
+caches:
+  images:
+    dir: :cacheDir/images
+
 markup:
   goldmark:
     parser:
