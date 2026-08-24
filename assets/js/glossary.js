@@ -1,6 +1,6 @@
 // When a glossary term is clicked, fetch the glossary data, find the definition of the term, process the definition text (for nested glossary terms, markdown, etc.), and render a modal with the definition.
 
-const BASE_URL = window.location.origin; // "https://adeveloperhasnoname.dev"
+const BASE_URL = window.location.href; // "https://sandeshshahapur.github.io/ADeveloperHasNoName"
 
 const GLOSSARY_CACHE_KEY = "glossaryCache";
 const GLOSSARY_CACHE_LAST_FETCH_KEY = "glossaryCacheLastFetch";
