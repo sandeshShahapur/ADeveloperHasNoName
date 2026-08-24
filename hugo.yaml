@@ -10,7 +10,7 @@ markup:
         title: true
 
 title: ADeveloperHasNoName
-baseURL: https://sandeshShahapur.github.io/aDeveloperHasNoName/
+baseURL: https://github.com/sandeshShahapur/ADeveloperHasNoName/tree/main
 languageCode: en-us
 
 theme: ["PaperMod"]
