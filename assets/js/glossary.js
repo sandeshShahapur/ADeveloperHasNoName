@@ -1,6 +1,8 @@
 // When a glossary term is clicked, fetch the glossary data, find the definition of the term, process the definition text (for nested glossary terms, markdown, etc.), and render a modal with the definition.
 
-const BASE_URL = "https://github.com/sandeshShahapur/ADeveloperHasNoName/tree/main" // window.location.href; // "https://adeveloperhasnoname.dev"
+const BASE_URL = const BASE_URL = document
+    .querySelector('meta[name="site-base-url"]')
+    .content;
 
 const GLOSSARY_CACHE_KEY = "glossaryCache";
 const GLOSSARY_CACHE_LAST_FETCH_KEY = "glossaryCacheLastFetch";
@@ -26,7 +28,12 @@ async function fetchGlossaryData() {
 
 
     // if the glossary data has been updated since client last fetched it, fetch it again, cache it, and return it
-    const response = await fetch("/data/glossary.json?v=" + lastEditedEpoch);
+    const response = await fetch(
+        new URL("data/glossary.json?v=" + lastEditedEpoch, BASE_URL)
+    );
+    if (!response.ok) {
+        throw new Error(`Failed to fetch glossary: ${response.status}`);
+    }
     const glossaryData = await response.json();
 
     localStorage.setItem(GLOSSARY_CACHE_KEY, JSON.stringify(glossaryData));
